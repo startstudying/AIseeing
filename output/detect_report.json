@@ -1,0 +1,103 @@
+{
+  "mode": "detect",
+  "source": "data/scbehavior/SCBehavior_YOLO/images/val/0102.jpg",
+  "total_reports": 1,
+  "reports": [
+    {
+      "student_id": 1,
+      "time_window": "00:00:00-00:00:20",
+      "state": "distracted",
+      "state_cn": "疑似分心",
+      "confidence": 0.95,
+      "behavior_summary": {
+        "detected_behaviors": [
+          {
+            "label": "lookup",
+            "label_cn": "抬头看",
+            "duration_sec": 10.0,
+            "count": 10
+          },
+          {
+            "label": "raise_hand",
+            "label_cn": "举手",
+            "duration_sec": 6.0,
+            "count": 6
+          },
+          {
+            "label": "turn_head",
+            "label_cn": "扭头",
+            "duration_sec": 18.0,
+            "count": 18
+          },
+          {
+            "label": "write",
+            "label_cn": "书写",
+            "duration_sec": 1.0,
+            "count": 1
+          }
+        ]
+      },
+      "evidence": "主要行为为抬头看（持续10.0秒）；关键证据：selected distracted (score=4.750)",
+      "risk_hints": [
+        "学生注意力分散，建议关注或提醒。"
+      ],
+      "state_scores": {
+        "focused": 3.68,
+        "neutral": -0.62,
+        "distracted": 4.75,
+        "warning": 0.26
+      },
+      "normalized_features": {
+        "read_ratio": 0.0,
+        "write_ratio": 0.05,
+        "lookup_ratio": 0.5,
+        "discuss_ratio": 0.0,
+        "stand_ratio": 0.0
+      },
+      "triggered_rules": {
+        "focused": [
+          "+write_ratio*1.8=>0.090",
+          "+raise_hand_count*1.0=>6.000",
+          "-turn_head_count*0.12=>2.160",
+          "-lookup_ratio*0.8=>0.400",
+          "hard_trigger raise_hand_count>=1"
+        ],
+        "neutral": [
+          "+lookup_ratio*2.0=>1.000",
+          "+write_ratio*0.6=>0.030",
+          "-turn_head_count*0.1=>1.800",
+          "hard_trigger lookup_ratio>=0.3"
+        ],
+        "distracted": [
+          "+turn_head_count*0.2=>3.600",
+          "+lookup_ratio*1.0=>0.500",
+          "+action_switches*0.1=>3.400",
+          "-write_ratio*1.0=>0.050",
+          "-raise_hand_count*0.5=>3.000",
+          "hard_trigger turn_head_count>=3",
+          "hard_trigger action_switches>=8"
+        ],
+        "warning": [
+          "+turn_head_count*0.15=>2.700",
+          "-write_ratio*0.8=>0.040",
+          "-raise_hand_count*0.4=>2.400"
+        ]
+      }
+    }
+  ],
+  "timeline_summary": {
+    "student_id": 1,
+    "total_windows": 1,
+    "state_distribution": {
+      "distracted": 1.0
+    },
+    "average_confidence": 0.95,
+    "duration_by_state": {
+      "distracted": 20.0
+    },
+    "risk_hints": [
+      "疑似分心占比高，建议关注学生注意力。",
+      "专注占比偏低，课堂参与度不足。"
+    ]
+  }
+}

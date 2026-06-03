@@ -1,0 +1,6 @@
+{
+  "raise_hand": "hand_raise",
+  "head_down": "sleep",
+  "look_around": "turn_head",
+  "write_note": "writing"
+}

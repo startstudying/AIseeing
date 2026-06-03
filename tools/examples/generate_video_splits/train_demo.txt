@@ -1,0 +1,5 @@
+# video_path label
+raise_hand/a01.mp4 0
+head_down/a02.mp4 1
+look_around/a03.mp4 2
+idle/a04.mp4 3

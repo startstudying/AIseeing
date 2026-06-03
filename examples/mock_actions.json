@@ -1,0 +1,10 @@
+{
+  "student_id": 1,
+  "time_window": "00:00:00-00:00:20",
+  "window_seconds": 20,
+  "actions": [
+    {"label": "read", "duration": 6.0},
+    {"label": "write", "duration": 5.0},
+    {"label": "raise_hand", "duration": 0.5}
+  ]
+}

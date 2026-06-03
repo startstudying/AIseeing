@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "student_id": 12,
+      "time_window": "00:00:00-00:00:20",
+      "window_seconds": 20,
+      "state": "focused",
+      "confidence": 0.88
+    },
+    {
+      "student_id": 12,
+      "time_window": "00:00:20-00:00:40",
+      "window_seconds": 20,
+      "state": "distracted",
+      "confidence": 0.74
+    },
+    {
+      "student_id": 12,
+      "time_window": "00:00:40-00:01:00",
+      "window_seconds": 20,
+      "state": "distracted",
+      "confidence": 0.76
+    },
+    {
+      "student_id": 12,
+      "time_window": "00:01:00-00:01:20",
+      "window_seconds": 20,
+      "state": "warning",
+      "confidence": 0.81
+    },
+    {
+      "student_id": 12,
+      "time_window": "00:01:20-00:01:40",
+      "window_seconds": 20,
+      "state": "neutral",
+      "confidence": 0.65
+    }
+  ]
+}
