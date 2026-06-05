@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python, PyTorch, pytest, JSONL dataset pipeline.
 
-**Supervision status (2026-06-05):** Local implementation is present and verified by focused and full pytest runs. Historical red-phase checks were replayed with temporary pytest monkeypatches that simulate missing implementations without changing source files. Commit steps remain pending because the repository is on `master` with mixed uncommitted/untracked changes.
+**Supervision status (2026-06-05):** Local implementation is present and verified by focused and full pytest runs. Historical red-phase checks were replayed with temporary pytest monkeypatches that simulate missing implementations without changing source files. Plan supervision and remaining verification work were committed as `c6145f8`; unrelated workspace changes remain unstaged.
 
 ---
 
@@ -97,7 +97,7 @@ python -m pytest tests/test_classroom_prototypes.py -q
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit** _(pending integration decision)_
+- [x] **Step 5: Commit** _(covered by existing implementation commit `4e749c9` and supervision commit `c6145f8`)_
 
 ```powershell
 git add models/classroom_prototypes.py tests/test_classroom_prototypes.py
@@ -240,7 +240,7 @@ python -m pytest tests/test_train_csl_pmnet_smoke.py -q
 
 Expected: PASS.
 
-- [ ] **Step 6: Commit** _(pending integration decision)_
+- [x] **Step 6: Commit** _(covered by existing implementation commit `4e749c9` and supervision commit `c6145f8`)_
 
 ```powershell
 git add models/csl_losses.py tests/test_csl_losses.py
@@ -359,7 +359,7 @@ python -m pytest tests/test_evaluate_csl_pmnet.py tests/test_train_csl_pmnet_smo
 
 Expected: PASS.
 
-- [ ] **Step 6: Commit** _(pending integration decision)_
+- [x] **Step 6: Commit** _(covered by existing implementation commit `4e749c9` and supervision commit `c6145f8`)_
 
 ```powershell
 git add evaluate_csl_pmnet.py tests/test_evaluate_csl_pmnet.py
@@ -437,7 +437,7 @@ python -m pytest tests/test_csl_pmnet_forward.py::test_csl_pmnet_predict_returns
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit** _(pending integration decision)_
+- [x] **Step 5: Commit** _(covered by existing implementation commit `4e749c9` and supervision commit `c6145f8`)_
 
 ```powershell
 git add models/csl_pmnet.py tests/test_csl_pmnet_forward.py
@@ -510,7 +510,7 @@ python -m pytest tests/test_csl_pmnet_forward.py::test_temporal_memory_encoder_m
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit** _(pending integration decision)_
+- [x] **Step 5: Commit** _(covered by existing implementation commit `4e749c9` and supervision commit `c6145f8`)_
 
 ```powershell
 git add models/temporal_memory_encoder.py tests/test_csl_pmnet_forward.py
@@ -575,7 +575,7 @@ python -m pytest tests/test_csl_pmnet_forward.py::test_action_sequence_encoder_s
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit** _(pending integration decision)_
+- [x] **Step 5: Commit** _(covered by existing implementation commit `4e749c9` and supervision commit `c6145f8`)_
 
 ```powershell
 git add models/action_sequence_encoder.py tests/test_csl_pmnet_forward.py
