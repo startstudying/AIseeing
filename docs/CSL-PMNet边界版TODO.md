@@ -429,3 +429,14 @@ python -m pytest tests/test_train_csl_pmnet_smoke.py -q
 12. train script
 13. evaluate script
 14. P2 接口预留
+## 2026-06-05 Supervision Status
+
+- [x] Focused model plan tests passed: 44 tests.
+- [x] Full local test suite passed: 138 tests.
+- [x] `CSLPMNet.forward()` outputs all model logits.
+- [x] `CSLPMNet.predict()` returns readable prediction output.
+- [x] `CSLPMNetLoss` supports backward training.
+- [x] Tiny dataset can train for 1 epoch and save checkpoints.
+- [x] Checkpoint loading/evaluation path is covered by the test suite.
+- [x] Current CSL-PMNet model core does not depend on images, videos, YOLO, pose estimators, or API code.
+- [ ] Remote YOLO/CSL training status check is blocked until `AISEEING_SSH_PASSWORD` is available in the thread environment.

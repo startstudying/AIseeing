@@ -5,7 +5,7 @@
 输出指标：
   - state_accuracy:     课堂状态分类准确率
   - micro_macro_f1:     微行为多标签 macro F1（阈值 0.5）
-  - semantic_macro_f1:  语义行为分类 macro F1
+  - semantic_macro_f1:  语义行为多标签 macro F1（阈值 0.5）
   - trend_accuracy:     趋势分类准确率
 
 输出文件：
@@ -72,6 +72,11 @@ _MODEL_INPUT_KEYS = ('action_ids', 'durations', 'confidences', 'mask')
 
 def _binarize_semantic_targets(values: list[list[float]], threshold: float = 0.5) -> list[list[int]]:
     """将连续值语义 target 二值化。"""
+    return _binarize_multilabel_targets(values, threshold=threshold)
+
+
+def _binarize_multilabel_targets(values: list[list[float]], threshold: float = 0.5) -> list[list[int]]:
+    """将连续值多标签 target 按阈值二值化。"""
     return [[1 if v >= threshold else 0 for v in row] for row in values]
 
 
@@ -142,7 +147,7 @@ def evaluate(
             # --- micro: sigmoid > 0.5 (multi-label) ---
             micro_prob = torch.sigmoid(outputs.micro_logits).cpu()
             micro_pred = (micro_prob > 0.5).int().tolist()
-            micro_label = batch['micro_target'].int().tolist()
+            micro_label = _binarize_multilabel_targets(batch['micro_target'].tolist())
             all_micro_preds.extend(micro_pred)
             all_micro_labels.extend(micro_label)
 

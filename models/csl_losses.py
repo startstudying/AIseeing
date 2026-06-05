@@ -5,7 +5,7 @@
   - micro_bce          — 二元交叉熵损失，用于微行为多标签分类（14 维）
   - semantic_bce       — 二元交叉熵损失，用于语义行为分类（5 维）
   - trend_ce           — 交叉熵损失，用于趋势分类（3 类）
-  - prototype_alignment — 原型对齐损失（MSE，softmax → 均匀分布）
+  - prototype_alignment — 语义 target 驱动的原型对齐损失（KL 散度）
 
 预留接口（暂未实现）：
   - confusable_margin  — 易混淆类别间隔损失

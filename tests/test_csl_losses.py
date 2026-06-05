@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import torch
 
+import models.csl_losses as csl_losses
 from models.csl_losses import CSLPMNetLoss
 from models.model_outputs import (
     CLASSROOM_STATES,
@@ -204,3 +205,12 @@ def test_prototype_loss_prefers_matching_target_distribution() -> None:
     bad_loss = loss_fn.prototype_alignment_loss(bad_logits, target)
 
     assert good_loss < bad_loss
+
+
+def test_csl_losses_module_docstring_describes_current_prototype_loss() -> None:
+    """模块文档应描述当前语义 target 驱动的 KL 原型损失。"""
+    doc = csl_losses.__doc__ or ''
+
+    assert 'KL' in doc
+    assert '语义 target' in doc
+    assert '均匀分布' not in doc
