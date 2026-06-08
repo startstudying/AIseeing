@@ -60,6 +60,28 @@ def test_infer_active_engaged() -> None:
     assert body['state'] == 'active_engaged'
 
 
+def test_infer_response_includes_stable_state_payload() -> None:
+    payload = {
+        'student_id': 3,
+        'time_window': '00:00:00-00:00:20',
+        'window_seconds': 20,
+        'actions': [
+            {'label': 'read', 'duration': 3.0},
+            {'label': 'write', 'duration': 2.0},
+        ],
+    }
+
+    response = client.post('/infer', json=payload)
+    body = response.json()
+
+    assert response.status_code == 200
+    assert body['state']
+    assert isinstance(body['confidence'], float)
+    assert isinstance(body['evidence'], dict)
+    assert 'state_scores' in body
+    assert 'triggered_rules' in body
+
+
 def test_infer_suspected_fatigued() -> None:
     """stand => suspected_fatigued"""
     payload = {

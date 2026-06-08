@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -34,12 +35,7 @@ def extract_video_id(url: str) -> str:
 def check_downloader() -> str | None:
     """检查可用的下载工具"""
     for cmd in ['you-get', 'yt-dlp', 'youtube-dl']:
-        result = subprocess.run(
-            ['which', cmd],
-            capture_output=True,
-            text=True
-        )
-        if result.returncode == 0:
+        if shutil.which(cmd):
             return cmd
     return None
 

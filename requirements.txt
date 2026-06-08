@@ -10,6 +10,7 @@ pyyaml>=6.0
 ultralytics>=8.0.0
 opencv-python>=4.8.0
 tqdm>=4.65.0
+yt-dlp>=2026.3.17
 
 # 测试
 pytest>=8.0.0

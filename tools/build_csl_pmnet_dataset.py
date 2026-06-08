@@ -35,6 +35,13 @@ from models.weak_micro_labels import (
 _LABEL_TO_ID: dict[str, int] = {label: i for i, label in enumerate(ACTION_LABELS)}
 
 
+def _validate_action_labels(actions: list[dict], source: Path) -> None:
+    for action in actions:
+        label = str(action.get('label', ''))
+        if label not in _LABEL_TO_ID:
+            raise ValueError(f"unsupported action label {label!r} in {source}")
+
+
 # ======================================================================
 # JSONL 生成
 # ======================================================================
@@ -62,9 +69,10 @@ def actions_to_jsonl(actions_dir: str, output_path: str) -> int:
             actions = json.loads(json_path.read_text(encoding='utf-8'))
             if not isinstance(actions, list) or not actions:
                 continue
+            _validate_action_labels(actions, json_path)
 
             # 提取序列特征
-            action_ids = [_LABEL_TO_ID.get(a['label'], 0) for a in actions]
+            action_ids = [_LABEL_TO_ID[a['label']] for a in actions]
             durations = [float(a.get('duration', 0.0)) for a in actions]
             confidences = [float(a.get('confidence', 1.0)) for a in actions]
 

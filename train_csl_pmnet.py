@@ -28,6 +28,7 @@ import argparse
 import json
 import random
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -79,6 +80,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--device', type=str, default='auto',
                         choices=['auto', 'cpu', 'cuda'],
                         help='设备选择：auto / cpu / cuda')
+    parser.add_argument('--patience', type=int, default=0,
+                        help='Early stopping patience; 0 disables early stopping')
+    parser.add_argument('--min-delta', type=float, default=0.0,
+                        help='Minimum loss improvement required by early stopping')
+    parser.add_argument('--save-last', action='store_true',
+                        help='Save last.pt after each epoch')
+    parser.add_argument('--resume-checkpoint', type=str, default='',
+                        help='Optional CSL-PMNet checkpoint to initialize weights from')
     return parser.parse_args()
 
 
@@ -90,6 +99,71 @@ def parse_args() -> argparse.Namespace:
 _MODEL_INPUT_KEYS = ('action_ids', 'durations', 'confidences', 'mask')
 # 训练目标字段
 _TARGET_KEYS = ('state_target', 'micro_target', 'semantic_target', 'trend_target')
+
+
+@dataclass
+class EarlyStopping:
+    """Small validation-loss early stopping helper."""
+
+    patience: int = 0
+    min_delta: float = 0.0
+    best_loss: float | None = None
+    bad_epochs: int = 0
+    should_stop: bool = False
+
+    def update(self, loss: float) -> bool:
+        """Update state and return True when training should stop."""
+        if self.patience <= 0:
+            if self.best_loss is None or loss < self.best_loss:
+                self.best_loss = loss
+            return False
+
+        if self.best_loss is None or loss < (self.best_loss - self.min_delta):
+            self.best_loss = loss
+            self.bad_epochs = 0
+            self.should_stop = False
+            return False
+
+        self.bad_epochs += 1
+        self.should_stop = self.bad_epochs >= self.patience
+        return self.should_stop
+
+
+def _save_checkpoint(
+    path: Path,
+    model: nn.Module,
+    args: argparse.Namespace,
+    epoch: int,
+) -> None:
+    """Save a training checkpoint with model weights and CLI args."""
+    torch.save({
+        'model_state_dict': model.state_dict(),
+        'args': vars(args),
+        'epoch': epoch,
+    }, path)
+
+
+def _load_resume_checkpoint(
+    model: nn.Module,
+    checkpoint_path: Path,
+    device: str,
+) -> dict:
+    """Load model weights from a CSL-PMNet checkpoint and return metadata."""
+    if not checkpoint_path.exists():
+        raise FileNotFoundError(f"resume checkpoint not found: {checkpoint_path}")
+
+    checkpoint = torch.load(checkpoint_path, map_location=device)
+    if isinstance(checkpoint, dict) and 'model_state_dict' in checkpoint:
+        state_dict = checkpoint['model_state_dict']
+        metadata = {key: value for key, value in checkpoint.items() if key != 'model_state_dict'}
+    elif isinstance(checkpoint, dict):
+        state_dict = checkpoint
+        metadata = {}
+    else:
+        raise ValueError(f"unsupported checkpoint format: {checkpoint_path}")
+
+    model.load_state_dict(state_dict)
+    return metadata
 
 
 def _split_batch(batch: dict[str, torch.Tensor]) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
@@ -243,6 +317,15 @@ def main() -> None:
         hidden_dim=args.hidden_dim,
         dropout=args.dropout,
     ).to(device)
+    if args.resume_checkpoint:
+        resume_path = Path(args.resume_checkpoint)
+        try:
+            resume_metadata = _load_resume_checkpoint(model, resume_path, device)
+        except (FileNotFoundError, ValueError, RuntimeError) as exc:
+            print(f'[train_csl_pmnet] 加载 resume checkpoint 失败: {exc}', file=sys.stderr)
+            raise SystemExit(1) from exc
+        resume_epoch = resume_metadata.get('epoch', 'unknown')
+        print(f'[train_csl_pmnet] 加载初始 checkpoint: {resume_path} epoch={resume_epoch}')
 
     loss_fn = CSLPMNetLoss()
 
@@ -261,6 +344,10 @@ def main() -> None:
     # ---- 训练循环 ----
     best_val_loss = float('inf')
     history: list[dict] = []
+    early_stopping = EarlyStopping(
+        patience=args.patience,
+        min_delta=args.min_delta,
+    )
 
     for epoch in range(1, args.epochs + 1):
         # 训练
@@ -290,11 +377,20 @@ def main() -> None:
         if current_loss < best_val_loss:
             best_val_loss = current_loss
             best_path = output_dir / 'best.pt'
-            torch.save({
-                'model_state_dict': model.state_dict(),
-                'args': vars(args),
-            }, best_path)
+            _save_checkpoint(best_path, model, args, epoch)
             print(f'[train_csl_pmnet] 保存最优模型 -> {best_path}')
+
+        if args.save_last:
+            _save_checkpoint(output_dir / 'last.pt', model, args, epoch)
+
+        if early_stopping.update(current_loss):
+            epoch_record['early_stopped'] = True
+            print(
+                '[train_csl_pmnet] Early stopping: '
+                f'patience={args.patience} min_delta={args.min_delta} '
+                f'best_loss={early_stopping.best_loss:.6f}'
+            )
+            break
 
     # ---- 保存训练历史 ----
     history_path = output_dir / 'history.json'

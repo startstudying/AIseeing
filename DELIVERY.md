@@ -493,6 +493,61 @@ AIseeing/
 
 ---
 
+## CSL-PMNet Optimization Addendum
+
+### Current dataset contract
+
+- Prepared detector subset: `SCB_HF_YOLO`
+- Class order:
+  1. `raise_hand`
+  2. `read`
+  3. `write`
+  4. `discuss`
+  5. `head_down`
+  6. `turn_head`
+- `dataset.yaml` is aligned with this subset and should stay synchronized with
+  `tools.prepare_scb_hf_yolo.CLASS_NAMES`.
+
+### License boundary
+
+SCB-dataset is treated as academic/non-commercial reference material. Use it for
+research, comparison, and internal benchmarking unless a separate license check
+confirms broader rights.
+
+### Deployment path
+
+Recommended execution order:
+
+```text
+detect -> track -> window -> infer -> aggregate
+```
+
+- `infer.py` produces stable detector JSON with `class_id`, `class_name`,
+  `label`, `confidence`, and `bbox_xyxy`.
+- `tools/fuse_yolo_csl_pmnet.py` turns tracked frame JSON into CPU-safe CSL
+  windows and exposes `state`, `confidence`, `evidence`, `trend`, plus the raw
+  `prediction` payload.
+- `api.app` keeps `ProxyStateEngine` as fallback if CSL-PMNet is unavailable or
+  not trusted.
+
+### Benchmark and training entry points
+
+```bash
+python train_detection.py --data data/scbehavior/SCB_HF_YOLO/data.yaml --weights yolov8n.pt --epochs 1 --batch 2 --imgsz 640 --fraction 0.01
+python tools/benchmark_detection_models.py --data data/scbehavior/SCB_HF_YOLO/data.yaml --models yolov8n.pt yolov8s.pt --epochs 1 --batch 2 --imgsz 640 --fraction 0.01
+```
+
+### Checkpoint rule
+
+Choose the checkpoint backed by `eval_report.json`, not the newest artifact by
+mtime. If early stopping still wins on validation metrics, deploy the
+early-stopping checkpoint. Current remote deployment candidate:
+
+- checkpoint: `/data/csl_pmnet_runs/scb_real_z100_e100_es/best.pt`
+- report: `/data/csl_pmnet_runs/scb_real_z100_e100_es/eval_report.json`
+
+---
+
 **文档版本**：v1.0  
 **最后更新**：2026-05-12  
 **状态**：已交付

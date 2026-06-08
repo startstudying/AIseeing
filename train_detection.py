@@ -11,7 +11,11 @@
 from __future__ import annotations
 
 import argparse
-from ultralytics import YOLO
+from pathlib import Path
+from typing import Any, Callable
+
+
+YOLOFactory = Callable[[str], Any]
 
 
 def parse_args() -> argparse.Namespace:
@@ -24,6 +28,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--weights', type=str, default='yolov8n.pt', help='Pretrained weights')
     parser.add_argument('--project', type=str, default='runs/detect', help='Output directory')
     parser.add_argument('--name', type=str, default='classroom', help='Experiment name')
+    parser.add_argument('--fraction', type=float, default=1.0, help='Dataset fraction for smoke runs')
     # Augmentation
     parser.add_argument('--hsv_h', type=float, default=0.015)
     parser.add_argument('--hsv_s', type=float, default=0.7)
@@ -39,11 +44,16 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> None:
-    args = parse_args()
+def _resolve_save_dir(model: object, project: str, name: str) -> Path:
+    """Return the Ultralytics run directory across train result versions."""
+    trainer = getattr(model, "trainer", None)
+    save_dir = getattr(trainer, "save_dir", None)
+    if save_dir is not None:
+        return Path(save_dir)
+    return Path(project) / name
 
-    model = YOLO(args.weights)
 
+def _build_train_kwargs(args: argparse.Namespace) -> dict:
     train_kwargs = dict(
         data=args.data,
         epochs=args.epochs,
@@ -52,6 +62,7 @@ def main() -> None:
         project=args.project,
         name=args.name,
         exist_ok=True,
+        fraction=args.fraction,
         hsv_h=args.hsv_h,
         hsv_s=args.hsv_s,
         hsv_v=args.hsv_v,
@@ -66,9 +77,28 @@ def main() -> None:
     )
     if args.device:
         train_kwargs['device'] = args.device
+    return train_kwargs
 
-    results = model.train(**train_kwargs)
-    print(f'Training complete, model saved to: {results.save_dir}')
+
+def train_detection(args: argparse.Namespace, yolo_cls: YOLOFactory | None = None) -> dict[str, str]:
+    if yolo_cls is None:
+        from ultralytics import YOLO
+
+        yolo_cls = YOLO
+
+    model = yolo_cls(args.weights)
+    train_kwargs = _build_train_kwargs(args)
+    model.train(**train_kwargs)
+    save_dir = _resolve_save_dir(model, args.project, args.name)
+    best_pt = save_dir / "weights" / "best.pt"
+    return {"save_dir": str(save_dir), "best_pt": str(best_pt)}
+
+
+def main() -> None:
+    args = parse_args()
+    summary = train_detection(args)
+    print(f"Training complete, run directory: {summary['save_dir']}")
+    print(f"Best checkpoint: {summary['best_pt']}")
 
 
 if __name__ == '__main__':

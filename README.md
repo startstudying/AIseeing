@@ -67,6 +67,57 @@
 pip install -r requirements.txt
 ```
 
+## SCB-HF YOLO and CSL-PMNet Notes
+
+The prepared SCB-HF detector dataset is treated as a 6-class YOLO subset:
+
+- `raise_hand`
+- `read`
+- `write`
+- `discuss`
+- `head_down`
+- `turn_head`
+
+`dataset.yaml` mirrors `tools.prepare_scb_hf_yolo.CLASS_NAMES` and points to
+`./data/scbehavior/SCB_HF_YOLO`. Do not add labels to one file without updating
+the exporter, model label tables, weak-label mappings, and tests together.
+
+SCB-dataset is an academic/non-commercial reference dataset. Keep it as a
+research data source or benchmark unless separate commercial/public deployment
+rights are confirmed. Other GitHub repositories listed in the optimization plan
+are references for taxonomy, benchmarking, deployment shape, and engagement
+modeling; do not copy code from them without checking their licenses.
+
+Detector benchmarking:
+
+```bash
+python tools/benchmark_detection_models.py \
+  --data data/scbehavior/SCB_HF_YOLO/data.yaml \
+  --models yolov8n.pt yolov8s.pt \
+  --epochs 1 --batch 2 --imgsz 640 --fraction 0.01
+```
+
+Real-time state inference uses this order:
+
+```text
+detect -> track -> window -> infer -> aggregate
+```
+
+`infer.py` writes stable detection JSON with `class_id`, `class_name`, `label`,
+`confidence`, and `bbox_xyxy`. `tools/fuse_yolo_csl_pmnet.py` converts tracked
+frame JSON into CSL-PMNet windows and returns top-level `state`, `confidence`,
+`evidence`, and `trend` fields when a checkpoint is provided. If the CSL model is
+missing or not trusted, keep `api.app.ProxyStateEngine` as the fallback state
+path.
+
+For CSL-PMNet deployment, choose the checkpoint proven by its `eval_report.json`,
+not simply the newest run. Prefer the checkpoint with lower validation loss and
+stable state metrics; if the early-stopping run remains better than a resumed
+run, deploy the early-stopping checkpoint. Current remote tooling uses
+`/data/csl_pmnet_runs/scb_real_z100_e100_es/best.pt` with its matching
+`/data/csl_pmnet_runs/scb_real_z100_e100_es/eval_report.json` as the deployment
+candidate pair.
+
 ### 2) 初始化
 
 ```bash

@@ -15,7 +15,7 @@ from pathlib import Path
 import torch
 
 from models.model_outputs import MICRO_ACTIONS, SEMANTIC_BEHAVIORS
-from tools.build_csl_pmnet_dataset import CSLDataset, collate_csl_batch
+from tools.build_csl_pmnet_dataset import CSLDataset, actions_to_jsonl, collate_csl_batch
 
 
 # ======================================================================
@@ -40,6 +40,22 @@ def _write_jsonl(path: Path, samples: list[dict]) -> None:
     with path.open('w', encoding='utf-8') as f:
         for s in samples:
             f.write(json.dumps(s, ensure_ascii=False) + '\n')
+
+
+def test_actions_to_jsonl_rejects_unknown_training_labels(tmp_path: Path) -> None:
+    actions_dir = tmp_path / "actions"
+    actions_dir.mkdir()
+    (actions_dir / "bad.json").write_text(
+        json.dumps([{"label": "not_a_detector_label", "duration": 1.0}], ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    try:
+        actions_to_jsonl(str(actions_dir), str(tmp_path / "out.jsonl"))
+    except ValueError as exc:
+        assert "unsupported action label" in str(exc)
+    else:
+        raise AssertionError("expected unknown training label to raise ValueError")
 
 
 # ======================================================================
