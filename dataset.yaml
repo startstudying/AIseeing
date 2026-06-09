@@ -1,0 +1,12 @@
+path: ./data/scbehavior/SCB_HF_YOLO
+train: images/train
+val: images/val
+
+nc: 6
+names:
+  - raise_hand
+  - read
+  - write
+  - discuss
+  - head_down
+  - turn_head

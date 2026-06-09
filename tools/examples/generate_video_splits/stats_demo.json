@@ -1,0 +1,27 @@
+{
+  "total_videos": 6,
+  "classes": [
+    "hand_raise",
+    "sleep",
+    "turn_head",
+    "unknown",
+    "writing"
+  ],
+  "train_count_per_class": {
+    "hand_raise": 1,
+    "sleep": 1,
+    "turn_head": 1,
+    "unknown": 1,
+    "writing": 0
+  },
+  "val_count_per_class": {
+    "hand_raise": 0,
+    "sleep": 0,
+    "turn_head": 0,
+    "unknown": 0,
+    "writing": 2
+  },
+  "unknown_labels": {
+    "idle": 1
+  }
+}

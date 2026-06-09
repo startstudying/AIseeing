@@ -1,0 +1,12 @@
+{
+  "student_id": 12,
+  "time_window": "00:02:10-00:02:30",
+  "window_seconds": 20,
+  "actions": [
+    {"label": "turn_head", "duration": 1.2},
+    {"label": "turn_head", "duration": 1.1},
+    {"label": "turn_head", "duration": 1.0},
+    {"label": "lookup",    "duration": 3.0},
+    {"label": "write",     "duration": 2.0}
+  ]
+}

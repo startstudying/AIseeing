@@ -1,0 +1,86 @@
+{
+  "mode": "mock",
+  "total_reports": 1,
+  "reports": [
+    {
+      "student_id": 1,
+      "time_window": "00:00:00-00:00:20",
+      "window_seconds": 20,
+      "state": "active_engaged",
+      "state_cn": "高参与",
+      "confidence": 0.95,
+      "behavior_summary": {
+        "detected_behaviors": [
+          {
+            "label": "raise_hand",
+            "label_cn": "举手",
+            "duration_sec": 0.5,
+            "count": 1
+          },
+          {
+            "label": "read",
+            "label_cn": "阅读",
+            "duration_sec": 6.0,
+            "count": 1
+          },
+          {
+            "label": "write",
+            "label_cn": "书写",
+            "duration_sec": 5.0,
+            "count": 1
+          }
+        ]
+      },
+      "evidence": "主要行为为举手（持续0.5秒）；关键证据：selected active_engaged (score=2.140)",
+      "risk_hints": [
+        "学生参与度高，学习状态良好。"
+      ],
+      "state_scores": {
+        "active_engaged": 2.14,
+        "passive_engaged": 0.33,
+        "suspected_distracted": -0.85,
+        "suspected_fatigued": -0.84
+      },
+      "normalized_features": {
+        "read_ratio": 0.3,
+        "write_ratio": 0.25,
+        "lookup_ratio": 0.0,
+        "discuss_ratio": 0.0,
+        "stand_ratio": 0.0,
+        "sleep_ratio": 0.0,
+        "phone_ratio": 0.0,
+        "head_down_ratio": 0.0,
+        "drinking_ratio": 0.0,
+        "lecture_ratio": 0.0,
+        "play_phone_ratio": 0.0,
+        "sleeping_ratio": 0.0,
+        "talking_ratio": 0.0,
+        "watch_computer_ratio": 0.0,
+        "writing_ratio": 0.0
+      },
+      "triggered_rules": {
+        "active_engaged": [
+          "+read_ratio*1.8=>0.540",
+          "+write_ratio*1.8=>0.450",
+          "+raise_hand_count*1.0=>1.000",
+          "hard_trigger raise_hand_count>=1"
+        ],
+        "passive_engaged": [
+          "+read_ratio*0.6=>0.180",
+          "+write_ratio*0.6=>0.150"
+        ],
+        "suspected_distracted": [
+          "+action_switches*0.1=>0.200",
+          "-read_ratio*1.0=>0.300",
+          "-write_ratio*1.0=>0.250",
+          "-raise_hand_count*0.5=>0.500"
+        ],
+        "suspected_fatigued": [
+          "-read_ratio*0.8=>0.240",
+          "-write_ratio*0.8=>0.200",
+          "-raise_hand_count*0.4=>0.400"
+        ]
+      }
+    }
+  ]
+}

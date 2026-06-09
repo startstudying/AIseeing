@@ -1,0 +1,7 @@
+{
+  "hand_raise": 0,
+  "sleep": 1,
+  "turn_head": 2,
+  "unknown": 3,
+  "writing": 4
+}

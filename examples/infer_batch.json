@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "student_id": 12,
+      "time_window": "00:02:10-00:02:30",
+      "window_seconds": 20,
+      "actions": [
+        {"label": "write", "duration": 7.1},
+        {"label": "read",  "duration": 6.3}
+      ]
+    },
+    {
+      "student_id": 18,
+      "time_window": "00:02:10-00:02:30",
+      "window_seconds": 20,
+      "actions": [
+        {"label": "turn_head", "duration": 1.0},
+        {"label": "turn_head", "duration": 1.1},
+        {"label": "turn_head", "duration": 1.2},
+        {"label": "lookup",    "duration": 2.0}
+      ]
+    },
+    {
+      "student_id": 25,
+      "time_window": "00:02:10-00:02:30",
+      "window_seconds": 20,
+      "actions": [
+        {"label": "stand", "duration": 4.0},
+        {"label": "stand", "duration": 3.0}
+      ]
+    }
+  ]
+}

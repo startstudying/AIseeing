@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Logs and outputs
+*.log
+outputs/
+output/
+runs/
+work_dirs/
+.omc/
+
+# Model artifacts
+*.pth
+*.pt
+*.onnx
+*.engine
+
+# Data
+/data/
+datasets/
+
+# Generated reports
+docs/reports/*.docx
+docs/reports/*/
+
+# IDE
+.vscode/
+.idea/

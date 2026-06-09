@@ -1,0 +1,297 @@
+{
+  "mode": "timeline",
+  "total_reports": 4,
+  "reports": [
+    {
+      "student_id": 1,
+      "time_window": "00:00:00-00:00:20",
+      "window_seconds": 20.0,
+      "state": "active_engaged",
+      "state_cn": "高参与",
+      "confidence": 0.95,
+      "behavior_summary": {
+        "detected_behaviors": [
+          {
+            "label": "read",
+            "label_cn": "阅读",
+            "duration_sec": 8.0,
+            "count": 1
+          },
+          {
+            "label": "write",
+            "label_cn": "书写",
+            "duration_sec": 6.0,
+            "count": 1
+          }
+        ]
+      },
+      "evidence": "主要行为为阅读（持续8.0秒）；关键证据：selected active_engaged (score=1.260)",
+      "risk_hints": [
+        "学生参与度高，学习状态良好。"
+      ],
+      "state_scores": {
+        "active_engaged": 1.26,
+        "passive_engaged": 0.42,
+        "suspected_distracted": -0.6,
+        "suspected_fatigued": -0.56
+      },
+      "normalized_features": {
+        "read_ratio": 0.4,
+        "write_ratio": 0.3,
+        "lookup_ratio": 0.0,
+        "discuss_ratio": 0.0,
+        "stand_ratio": 0.0,
+        "sleep_ratio": 0.0,
+        "phone_ratio": 0.0,
+        "head_down_ratio": 0.0,
+        "drinking_ratio": 0.0,
+        "lecture_ratio": 0.0,
+        "play_phone_ratio": 0.0,
+        "sleeping_ratio": 0.0,
+        "talking_ratio": 0.0,
+        "watch_computer_ratio": 0.0,
+        "writing_ratio": 0.0
+      },
+      "triggered_rules": {
+        "active_engaged": [
+          "+read_ratio*1.8=>0.720",
+          "+write_ratio*1.8=>0.540"
+        ],
+        "passive_engaged": [
+          "+read_ratio*0.6=>0.240",
+          "+write_ratio*0.6=>0.180"
+        ],
+        "suspected_distracted": [
+          "+action_switches*0.1=>0.100",
+          "-read_ratio*1.0=>0.400",
+          "-write_ratio*1.0=>0.300"
+        ],
+        "suspected_fatigued": [
+          "-read_ratio*0.8=>0.320",
+          "-write_ratio*0.8=>0.240"
+        ]
+      }
+    },
+    {
+      "student_id": 1,
+      "time_window": "00:00:20-00:00:40",
+      "window_seconds": 20.0,
+      "state": "suspected_distracted",
+      "state_cn": "疑似分心",
+      "confidence": 0.95,
+      "behavior_summary": {
+        "detected_behaviors": [
+          {
+            "label": "lookup",
+            "label_cn": "抬头看",
+            "duration_sec": 3.0,
+            "count": 1
+          },
+          {
+            "label": "turn_head",
+            "label_cn": "扭头",
+            "duration_sec": 3.3,
+            "count": 3
+          }
+        ]
+      },
+      "evidence": "主要行为为抬头看（持续3.0秒）；关键证据：selected suspected_distracted (score=1.200)",
+      "risk_hints": [
+        "学生注意力分散，建议关注或提醒。"
+      ],
+      "state_scores": {
+        "active_engaged": -0.48,
+        "passive_engaged": -0.0,
+        "suspected_distracted": 1.2,
+        "suspected_fatigued": 0.45
+      },
+      "normalized_features": {
+        "read_ratio": 0.0,
+        "write_ratio": 0.0,
+        "lookup_ratio": 0.15,
+        "discuss_ratio": 0.0,
+        "stand_ratio": 0.0,
+        "sleep_ratio": 0.0,
+        "phone_ratio": 0.0,
+        "head_down_ratio": 0.0,
+        "drinking_ratio": 0.0,
+        "lecture_ratio": 0.0,
+        "play_phone_ratio": 0.0,
+        "sleeping_ratio": 0.0,
+        "talking_ratio": 0.0,
+        "watch_computer_ratio": 0.0,
+        "writing_ratio": 0.0
+      },
+      "triggered_rules": {
+        "active_engaged": [
+          "-turn_head_count*0.12=>0.360",
+          "-lookup_ratio*0.8=>0.120"
+        ],
+        "passive_engaged": [
+          "+lookup_ratio*2.0=>0.300",
+          "-turn_head_count*0.1=>0.300"
+        ],
+        "suspected_distracted": [
+          "+turn_head_count*0.2=>0.600",
+          "+lookup_ratio*1.0=>0.150",
+          "+action_switches*0.1=>0.300",
+          "hard_trigger turn_head_count>=3"
+        ],
+        "suspected_fatigued": [
+          "+turn_head_count*0.15=>0.450"
+        ]
+      }
+    },
+    {
+      "student_id": 1,
+      "time_window": "00:00:40-00:01:00",
+      "window_seconds": 20.0,
+      "state": "suspected_fatigued",
+      "state_cn": "疑似困倦",
+      "confidence": 0.95,
+      "behavior_summary": {
+        "detected_behaviors": [
+          {
+            "label": "stand",
+            "label_cn": "站立",
+            "duration_sec": 7.0,
+            "count": 2
+          }
+        ]
+      },
+      "evidence": "主要行为为站立（持续7.0秒）；关键证据：selected suspected_fatigued (score=5.150)",
+      "risk_hints": [
+        "学生出现疲劳或困倦迹象，建议及时关注。"
+      ],
+      "state_scores": {
+        "active_engaged": -0.4,
+        "passive_engaged": -0.3,
+        "suspected_distracted": 0.1,
+        "suspected_fatigued": 5.15
+      },
+      "normalized_features": {
+        "read_ratio": 0.0,
+        "write_ratio": 0.0,
+        "lookup_ratio": 0.0,
+        "discuss_ratio": 0.0,
+        "stand_ratio": 0.35,
+        "sleep_ratio": 0.0,
+        "phone_ratio": 0.0,
+        "head_down_ratio": 0.0,
+        "drinking_ratio": 0.0,
+        "lecture_ratio": 0.0,
+        "play_phone_ratio": 0.0,
+        "sleeping_ratio": 0.0,
+        "talking_ratio": 0.0,
+        "watch_computer_ratio": 0.0,
+        "writing_ratio": 0.0
+      },
+      "triggered_rules": {
+        "active_engaged": [
+          "-stand_count*0.2=>0.400"
+        ],
+        "passive_engaged": [
+          "-stand_count*0.15=>0.300"
+        ],
+        "suspected_distracted": [
+          "+action_switches*0.1=>0.100"
+        ],
+        "suspected_fatigued": [
+          "+stand_count*2.5=>5.000",
+          "hard_trigger stand_count>=1"
+        ]
+      }
+    },
+    {
+      "student_id": 1,
+      "time_window": "00:01:00-00:01:20",
+      "window_seconds": 20.0,
+      "state": "passive_engaged",
+      "state_cn": "正常参与",
+      "confidence": 0.937,
+      "behavior_summary": {
+        "detected_behaviors": [
+          {
+            "label": "lookup",
+            "label_cn": "抬头看",
+            "duration_sec": 9.0,
+            "count": 1
+          },
+          {
+            "label": "read",
+            "label_cn": "阅读",
+            "duration_sec": 1.0,
+            "count": 1
+          }
+        ]
+      },
+      "evidence": "主要行为为抬头看（持续9.0秒）；关键证据：selected passive_engaged (score=1.080)",
+      "risk_hints": [
+        "学生处于正常听课状态，可适当引导互动。"
+      ],
+      "state_scores": {
+        "active_engaged": -0.27,
+        "passive_engaged": 1.08,
+        "suspected_distracted": 0.5,
+        "suspected_fatigued": -0.04
+      },
+      "normalized_features": {
+        "read_ratio": 0.05,
+        "write_ratio": 0.0,
+        "lookup_ratio": 0.45,
+        "discuss_ratio": 0.0,
+        "stand_ratio": 0.0,
+        "sleep_ratio": 0.0,
+        "phone_ratio": 0.0,
+        "head_down_ratio": 0.0,
+        "drinking_ratio": 0.0,
+        "lecture_ratio": 0.0,
+        "play_phone_ratio": 0.0,
+        "sleeping_ratio": 0.0,
+        "talking_ratio": 0.0,
+        "watch_computer_ratio": 0.0,
+        "writing_ratio": 0.0
+      },
+      "triggered_rules": {
+        "active_engaged": [
+          "+read_ratio*1.8=>0.090",
+          "-lookup_ratio*0.8=>0.360"
+        ],
+        "passive_engaged": [
+          "+lookup_ratio*2.0=>0.900",
+          "+read_ratio*0.6=>0.030",
+          "hard_trigger lookup_ratio>=0.3"
+        ],
+        "suspected_distracted": [
+          "+lookup_ratio*1.0=>0.450",
+          "+action_switches*0.1=>0.100",
+          "-read_ratio*1.0=>0.050"
+        ],
+        "suspected_fatigued": [
+          "-read_ratio*0.8=>0.040"
+        ]
+      }
+    }
+  ],
+  "timeline_summary": {
+    "student_id": 1,
+    "total_windows": 4,
+    "state_distribution": {
+      "active_engaged": 0.25,
+      "passive_engaged": 0.25,
+      "suspected_distracted": 0.25,
+      "suspected_fatigued": 0.25
+    },
+    "average_confidence": 0.9467,
+    "duration_by_state": {
+      "active_engaged": 20.0,
+      "passive_engaged": 20.0,
+      "suspected_distracted": 20.0,
+      "suspected_fatigued": 20.0
+    },
+    "risk_hints": [
+      "出现异常行为（站立/离座），建议及时干预。",
+      "专注占比偏低，课堂参与度不足。"
+    ]
+  }
+}
