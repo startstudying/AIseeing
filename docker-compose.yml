@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aiseeing-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # 挂载训练好的 checkpoint(宿主 runs/ -> 容器 runs/)
+      - ./runs:/app/runs:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    container_name: aiseeing-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: aiseeing-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    # 为后续视频处理队列预留(上传 -> 自动分析 -> 报告)
