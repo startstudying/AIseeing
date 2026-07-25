@@ -83,7 +83,7 @@ def load_csl_model(checkpoint_path: Path, device: str = "cpu") -> CSLPMNet:
     train_args = checkpoint.get("args", {})
     model_kwargs = {
         key: train_args[key]
-        for key in ("embed_dim", "hidden_dim", "dropout")
+        for key in ("embed_dim", "hidden_dim", "dropout", "temporal_type")
         if key in train_args
     }
     model = CSLPMNet(**model_kwargs).to(device)

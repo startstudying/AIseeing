@@ -1,0 +1,52 @@
+# 版本控制与缓存
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+*.pyd
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 构建产物
+runs/
+work_dirs/
+outputs/
+output/
+tmp/
+.planning/
+
+# 前端依赖与产物(前端镜像单独处理)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 数据集与模型权重(通过 volume 挂载)
+data/
+datasets/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# 文档与 PPT(不入镜像)
+*.pptx
+*.docx
+docs/
+
+# 测试与实验产物
+.pytest_cache/
+tests/
+experiments/**/results*.json
+experiments/**/results/
+
+# 杂项
+*.log
+ssh_*.err
+.vscode/
+.idea/
+.omc/
+.omx/
+.codex_doc_review/

@@ -69,6 +69,9 @@ def parse_args() -> argparse.Namespace:
                         help='隐藏维度')
     parser.add_argument('--dropout', type=float, default=0.1,
                         help='Dropout 概率')
+    parser.add_argument('--temporal-type', type=str, default='gru',
+                        choices=['gru', 'transformer'],
+                        help='时序编码器类型(gru / transformer),Phase 2 ablation')
     parser.add_argument('--lr', type=float, default=1e-3,
                         help='学习率')
     parser.add_argument('--epochs', type=int, default=50,
@@ -316,6 +319,7 @@ def main() -> None:
         embed_dim=args.embed_dim,
         hidden_dim=args.hidden_dim,
         dropout=args.dropout,
+        temporal_type=args.temporal_type,
     ).to(device)
     if args.resume_checkpoint:
         resume_path = Path(args.resume_checkpoint)

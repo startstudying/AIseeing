@@ -43,7 +43,7 @@ from models.multitask_heads import (
     TrendHead,
 )
 from models.prototype_bank import LearnablePrototypeBank
-from models.temporal_memory_encoder import TemporalMemoryEncoder
+from models.temporal_memory_encoder import build_temporal_encoder
 
 
 class CSLPMNet(nn.Module):
@@ -63,16 +63,21 @@ class CSLPMNet(nn.Module):
         embed_dim: int = 128,
         hidden_dim: int = 128,
         dropout: float = 0.1,
+        temporal_type: str = "gru",
     ) -> None:
         super().__init__()
         self.embed_dim = embed_dim
         self.hidden_dim = hidden_dim
+        self.temporal_type = temporal_type
 
         # 行为序列编码器
         self.encoder = ActionSequenceEncoder(embed_dim=embed_dim)
-        # 时序记忆编码器
-        self.temporal = TemporalMemoryEncoder(
-            input_dim=embed_dim, hidden_dim=hidden_dim,
+        # 时序记忆编码器(GRU / Transformer 可换,Phase 2 ablation)
+        self.temporal = build_temporal_encoder(
+            temporal_type=temporal_type,
+            input_dim=embed_dim,
+            hidden_dim=hidden_dim,
+            dropout=dropout,
         )
         # 可学习原型库
         self.prototype_bank = LearnablePrototypeBank(embed_dim=hidden_dim)

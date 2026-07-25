@@ -270,7 +270,7 @@ def main() -> None:
     # 从训练参数中提取模型构造参数
     train_args = checkpoint.get('args', {})
     model_kwargs: dict = {}
-    for key in ('embed_dim', 'hidden_dim', 'dropout'):
+    for key in ('embed_dim', 'hidden_dim', 'dropout', 'temporal_type'):
         if key in train_args:
             model_kwargs[key] = train_args[key]
 

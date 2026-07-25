@@ -1,0 +1,59 @@
+{
+  "total_windows": 2,
+  "total_students": 5,
+  "overall_state_distribution": {
+    "active_engaged": 0.8,
+    "suspected_distracted": 0.1,
+    "suspected_fatigued": 0.1
+  },
+  "attention_curve": [
+    {
+      "window_start": 0.0,
+      "window_end": 20.0,
+      "engaged_ratio": 1.0,
+      "distracted_ratio": 0.0,
+      "fatigued_ratio": 0.0,
+      "dominant_state": "active_engaged"
+    },
+    {
+      "window_start": 20.0,
+      "window_end": 40.0,
+      "engaged_ratio": 0.6,
+      "distracted_ratio": 0.2,
+      "fatigued_ratio": 0.2,
+      "dominant_state": "active_engaged"
+    }
+  ],
+  "top_suggestions": [
+    {
+      "timestamp": "00:20-00:40",
+      "class_level_signal": "active_engaged",
+      "suggestions": [
+        "增加课堂互动,设置提问或小组讨论环节",
+        "调整教学节奏,插入短暂活动或切换教学形式",
+        "关注 1 名状态呈下降趋势的学生"
+      ],
+      "target_students": [
+        2,
+        3,
+        4
+      ],
+      "rationale": "分心学生占比 20%、疲劳学生占比 20%,合计超过 30% 阈值 | 疲劳聚集: 1 名学生状态为 suspected_fatigued | 趋势头判定 declining 的学生: [4] | 证据: read×5, phone×4, sleep×3"
+    },
+    {
+      "timestamp": "00:00-00:20",
+      "class_level_signal": "active_engaged",
+      "suggestions": [
+        "保持当前教学节奏,课堂整体参与度良好"
+      ],
+      "target_students": [],
+      "rationale": "主动参与占比 100%,主状态为 active_engaged | 证据: read×15, write×10"
+    }
+  ],
+  "at_risk_students": [
+    2,
+    3,
+    4
+  ],
+  "summary": "课堂共 2 个时间窗、5 名学生。全程平均主动参与 80%、分心 10%。生成 1 条需关注建议,涉及 3 名学生。"
+}
