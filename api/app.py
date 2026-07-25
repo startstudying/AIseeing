@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from models.proxy_head import ProxyStateEngine
+from api.agent_routes import router as agent_router
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,6 +28,7 @@ app = FastAPI(
     ),
 )
 engine = ProxyStateEngine(BASE_DIR / 'rules' / 'proxy_rules.yaml')
+app.include_router(agent_router)
 
 
 # ------------------------------------------------------------------
