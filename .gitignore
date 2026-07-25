@@ -33,3 +33,7 @@ docs/reports/*/
 # IDE
 .vscode/
 .idea/
+
+# Scratch and planning artifacts
+tmp/
+.planning/
