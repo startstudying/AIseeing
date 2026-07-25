@@ -24,6 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--epochs', type=int, default=50, help='Training epochs')
     parser.add_argument('--imgsz', type=int, default=640, help='Image size')
     parser.add_argument('--batch', type=int, default=16, help='Batch size')
+    parser.add_argument('--workers', type=int, default=8, help='DataLoader workers')
     parser.add_argument('--device', type=str, default='', help='Device (cuda device index or cpu)')
     parser.add_argument('--weights', type=str, default='yolov8n.pt', help='Pretrained weights')
     parser.add_argument('--project', type=str, default='runs/detect', help='Output directory')
@@ -59,6 +60,7 @@ def _build_train_kwargs(args: argparse.Namespace) -> dict:
         epochs=args.epochs,
         imgsz=args.imgsz,
         batch=args.batch,
+        workers=args.workers,
         project=args.project,
         name=args.name,
         exist_ok=True,

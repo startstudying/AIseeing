@@ -214,3 +214,26 @@ AIseeing 使用统一标签系统:
 3. **获取标注数据**: 下载 SCB-dataset3（如有百度网盘）
 
 **当前最佳选择**: 先使用 youku_frames_v2 训练一个基础模型，然后逐步扩充数据。
+
+---
+
+## Local Evidence Export
+
+The local one-epoch smoke run at `runs/detect/local_scb_hf_once` is intended to
+prove the training/evaluation pipeline, not to claim final model quality. For
+judge-facing materials, export and cite the following evidence:
+
+- `evaluation/evaluation_summary.json`
+- `evaluation/per_class_metrics.csv`
+- `evaluation/class_sample_counts.csv`
+- `evaluation/state_sample_counts.csv`
+- `evaluation/confusion_matrix.csv`
+- `confusion_matrix.png`
+- `confusion_matrix_normalized.png`
+- `BoxF1_curve.png`
+- `BoxPR_curve.png`
+
+Required interpretation: discuss per-class Precision/Recall/F1 and raw sample
+support. Do not report only a headline accuracy or mAP value. The class/state
+sample counts are raw YOLO label support, while Ultralytics may remove
+duplicate labels or ignore corrupt validation images before calculating metrics.

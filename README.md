@@ -97,6 +97,28 @@ python tools/benchmark_detection_models.py \
   --epochs 1 --batch 2 --imgsz 640 --fraction 0.01
 ```
 
+Evaluation evidence for reports:
+
+```powershell
+.\.venv\Scripts\python.exe tools\export_detection_evidence.py `
+  --weights runs\detect\local_scb_hf_once\weights\best.pt `
+  --data data\scb_hf_yolo\data.yaml `
+  --run-dir runs\detect\local_scb_hf_once `
+  --device 0 `
+  --batch 4 `
+  --workers 0
+```
+
+This writes `evaluation_summary.json`, `per_class_metrics.csv`,
+`class_sample_counts.csv`, `state_sample_counts.csv`,
+`confusion_matrix.csv`, and `evaluation_report.md` under the run's
+`evaluation/` folder. Use these files together with Ultralytics plots
+(`confusion_matrix.png`, `confusion_matrix_normalized.png`, PR/F1 curves) so
+reports disclose per-class Precision/Recall/F1 and raw sample support instead
+of relying on one headline score. The class/state sample counts are raw YOLO
+label support; Ultralytics validation may ignore corrupt images or remove
+duplicate labels before computing metrics.
+
 Real-time state inference uses this order:
 
 ```text

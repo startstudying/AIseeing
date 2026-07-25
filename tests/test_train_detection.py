@@ -37,6 +37,7 @@ def test_build_train_kwargs_includes_fraction_and_optional_device() -> None:
         epochs=1,
         imgsz=320,
         batch=4,
+        workers=0,
         project="runs/detect",
         name="smoke",
         fraction=0.05,
@@ -57,6 +58,7 @@ def test_build_train_kwargs_includes_fraction_and_optional_device() -> None:
     kwargs = _build_train_kwargs(args)
 
     assert kwargs["fraction"] == 0.05
+    assert kwargs["workers"] == 0
     assert kwargs["device"] == "0"
     assert kwargs["exist_ok"] is True
 
@@ -68,6 +70,7 @@ def test_train_detection_returns_best_checkpoint_path() -> None:
         epochs=1,
         imgsz=320,
         batch=2,
+        workers=0,
         project="runs/detect",
         name="smoke",
         fraction=0.01,
